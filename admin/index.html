@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gestione prodotti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%233b2f33'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='serif' font-style='italic'>C</text></svg>">
+</head>
+<body>
+
+<!-- Avviso: database non collegato -->
+<section class="schermo centro" id="vNonConfig" hidden>
+  <div class="box">
+    <p class="logo" data-nome-negozio>Cricri creazioni</p>
+    <h1>Pannello non ancora collegato</h1>
+    <p>Per usare il pannello bisogna collegare il database Supabase: inserisci <code>supabaseUrl</code> e <code>supabaseKey</code> nel file <code>config.js</code>.</p>
+    <p>I passaggi sono spiegati nel file <b>GUIDA-PANNELLO.md</b>.</p>
+  </div>
+</section>
+
+<!-- Accesso -->
+<section class="schermo centro" id="vLogin" hidden>
+  <form class="box" id="formLogin">
+    <p class="logo" data-nome-negozio>Cricri creazioni</p>
+    <h1>Gestione prodotti</h1>
+    <label class="campo">Email<input type="email" id="loginEmail" autocomplete="username" required></label>
+    <label class="campo">Password<input type="password" id="loginPwd" autocomplete="current-password" required></label>
+    <p class="errore" id="loginErr" hidden></p>
+    <button class="btn btn-scuro btn-pieno" id="loginBtn">Entra</button>
+    <a href="../" class="link-piccolo">← Torna al sito</a>
+  </form>
+</section>
+
+<!-- Pannello -->
+<section class="schermo" id="vApp" hidden>
+  <header class="barra">
+    <span class="logo" data-nome-negozio>Cricri creazioni</span>
+    <nav class="schede" role="tablist">
+      <button role="tab" data-vista="prodotti" aria-selected="true">Prodotti</button>
+      <button role="tab" data-vista="categorie" aria-selected="false">Categorie</button>
+    </nav>
+    <div class="barra-dx">
+      <a href="../" target="_blank" rel="noopener" class="btn btn-chiaro btn-sm">Vedi sito</a>
+      <button class="btn btn-chiaro btn-sm" id="esci">Esci</button>
+    </div>
+  </header>
+
+  <main class="contenuto">
+    <!-- Prodotti -->
+    <div id="pProdotti">
+      <div class="strumenti">
+        <button class="btn btn-scuro" id="nuovo">＋ Nuovo prodotto</button>
+        <input type="search" id="cerca" placeholder="Cerca…" aria-label="Cerca prodotto">
+        <select id="filtroCat" aria-label="Filtra per categoria"></select>
+      </div>
+      <p class="conteggio" id="conteggio"></p>
+      <ul class="lista" id="lista"></ul>
+    </div>
+
+    <!-- Categorie -->
+    <div id="pCategorie" hidden>
+      <p class="aiuto">Le categorie sono i filtri che i clienti vedono sopra il catalogo. Usa le frecce per cambiare l'ordine.</p>
+      <ul class="lista" id="listaCat"></ul>
+      <form class="nuova-cat" id="formCat">
+        <input id="nuovaCatNome" placeholder="Nome nuova categoria" required>
+        <button class="btn btn-scuro">Aggiungi</button>
+      </form>
+    </div>
+  </main>
+</section>
+
+<!-- Modifica prodotto -->
+<dialog class="editor" id="editor" aria-labelledby="edTitolo">
+  <form id="formProdotto" novalidate>
+    <header class="ed-testa">
+      <button type="button" class="btn btn-chiaro btn-sm" data-annulla>Annulla</button>
+      <h2 id="edTitolo">Nuovo prodotto</h2>
+      <button class="btn btn-scuro btn-sm" id="salva">Salva</button>
+    </header>
+
+    <div class="ed-corpo">
+      <section class="gruppo">
+        <h3>Foto</h3>
+        <p class="aiuto">La prima foto è quella mostrata nel catalogo. Puoi scattarla col telefono.</p>
+        <div class="foto-griglia" id="edFoto"></div>
+        <input type="file" id="edFile" accept="image/*" multiple hidden>
+      </section>
+
+      <section class="gruppo">
+        <label class="campo">Nome del prodotto *<input id="edNome" required maxlength="80" placeholder="es. Borsa Fiorella"></label>
+        <label class="campo">Categoria<select id="edCat"></select></label>
+      </section>
+
+      <section class="gruppo">
+        <h3>Prezzo</h3>
+        <div class="segmenti" role="radiogroup" aria-label="Tipo di prezzo">
+          <label><input type="radio" name="tipoPrezzo" value="fisso" checked><span>Prezzo</span></label>
+          <label><input type="radio" name="tipoPrezzo" value="varianti"><span>Più modelli</span></label>
+          <label><input type="radio" name="tipoPrezzo" value="richiesta"><span>Su richiesta</span></label>
+        </div>
+        <div data-tipo="fisso">
+          <label class="campo">Prezzo in euro<input id="edPrezzo" type="text" inputmode="decimal" placeholder="es. 25"></label>
+        </div>
+        <div data-tipo="varianti" hidden>
+          <p class="aiuto">Ogni modello ha il suo prezzo (es. Collana 22 €, Orecchini 15 €, oppure 68 cm / 80 cm).</p>
+          <div id="edVarianti"></div>
+          <button type="button" class="btn btn-chiaro btn-sm" id="addVariante">＋ Aggiungi modello</button>
+        </div>
+        <div data-tipo="richiesta" hidden>
+          <label class="campo">Testo da mostrare (facoltativo)<input id="edPrezzoTesto" placeholder="es. 12 – 15 €"></label>
+          <p class="aiuto">Se lo lasci vuoto il sito mostra "Prezzo su richiesta".</p>
+        </div>
+      </section>
+
+      <section class="gruppo">
+        <label class="campo">Misura (facoltativo)<input id="edMisura" placeholder="es. 45 cm"></label>
+        <label class="campo">Descrizione (facoltativo)<textarea id="edDescr" rows="3" placeholder="Materiali, colori, personalizzazioni…"></textarea></label>
+      </section>
+
+      <section class="gruppo interruttori">
+        <label class="switch"><input type="checkbox" id="edNovita"><span></span>Mostra il bollino "Novità"</label>
+        <label class="switch"><input type="checkbox" id="edEsaurito"><span></span>Esaurito (visibile ma non ordinabile)</label>
+      </section>
+
+      <p class="errore" id="edErr" hidden></p>
+
+      <button type="button" class="btn btn-rosso btn-pieno" id="elimina" hidden>Elimina prodotto</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="caricamento" id="caricamento" hidden><div><span class="spinner"></span><p id="caricamentoTesto">Salvataggio…</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js"></script>
+<script src="../config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="dadab7ea-83d5-492e-b9cc-1ee84e219513" data-app-host="app.netlify.com" data-account-tier="free"></script>
