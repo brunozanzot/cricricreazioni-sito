@@ -24,7 +24,7 @@
     const m = (e && (e.message || e.error_description || e.error)) || String(e);
     if (/invalid login/i.test(m)) return "Email o password non corrette.";
     if (/email not confirmed/i.test(m)) return "Email non ancora confermata: confermala da Supabase (Authentication → Users).";
-    if (/row-level security|permission denied|not authorized|unauthorized|403/i.test(m)) return "Questo account non ha il permesso di modificare il catalogo.";
+    if (/row-level security|permission denied|not authorized|unauthorized|403/i.test(m)) return "Questo account non ha il permesso di modificare le creazioni.";
     if (/failed to fetch|network/i.test(m)) return "Connessione assente: controlla internet e riprova.";
     if (/payload too large|exceeded the maximum/i.test(m)) return "Foto troppo grande.";
     return m;
