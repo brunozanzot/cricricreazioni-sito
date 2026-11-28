@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cricri creazioni — crochet e bigiotteria fatti a mano</title>
-  <meta name="description" content="Borse, copertine, amigurumi, decorazioni di Natale e bigiotteria tessile fatti a mano. Ordina su WhatsApp.">
+  <meta name="description" content="Borse, copertine, amigurumi, decorazioni di Natale e bigiotteria tessile fatti a mano. Chiedi informazioni su WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,19 +13,22 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
 <header class="topbar">
   <div class="wrap topbar-in">
     <a href="#" class="logo" data-nome-negozio>Cricri creazioni</a>
     <nav class="topnav" aria-label="Sezioni">
       <a href="#catalogo">Catalogo</a>
-      <a href="#come-ordinare">Come ordinare</a>
+      <a href="#come-funziona">Come funziona</a>
       <a href="#contatti">Contatti</a>
     </nav>
-    <button class="cart-btn" id="apriCarrello" aria-label="Apri il carrello">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7Zm3 0V5a3 3 0 0 1 6 0v2"/></svg>
-      <span>Carrello</span>
-      <b class="cart-count" id="contaCarrello" hidden>0</b>
-    </button>
+    <a class="wa-btn" data-wa-generico target="_blank" rel="noopener" aria-label="Scrivimi su WhatsApp">
+      <svg width="20" height="20" aria-hidden="true"><use href="#ico-wa"/></svg>
+      <span>Scrivimi</span>
+    </a>
   </div>
 </header>
 
@@ -35,7 +38,7 @@
       <p class="eyebrow">Fatto a mano, pezzo per pezzo</p>
       <h1><span class="script" data-nome-negozio>Cricri creazioni</span></h1>
       <p class="lead" data-sottotitolo>Crochet e bigiotteria tessile fatti a mano</p>
-      <p class="hero-sub">Borse, copertine per i più piccoli, decorazioni di Natale, collane e orecchini intrecciati con cura. Scegli, aggiungi al carrello e invia l'ordine su WhatsApp.</p>
+      <p class="hero-sub">Borse, copertine per i più piccoli, decorazioni di Natale, collane e orecchini intrecciati con cura. Trova quello che ti piace e chiedimi tutto su WhatsApp.</p>
       <div class="hero-cta">
         <a href="#catalogo" class="btn btn-primary">Guarda il catalogo</a>
         <a href="#catalogo" class="btn btn-ghost" data-vai-cat="natale">Idee per Natale</a>
@@ -62,15 +65,15 @@
   <div class="griglia" id="griglia"></div>
 </main>
 
-<section id="come-ordinare" class="come">
+<section id="come-funziona" class="come">
   <div class="wrap">
-    <h2>Come ordinare</h2>
+    <h2>Come funziona</h2>
     <ol class="passi">
-      <li><b>1</b><h3>Scegli</h3><p>Aggiungi al carrello i prodotti che ti piacciono, con la quantità e il modello.</p></li>
-      <li><b>2</b><h3>Invia l'ordine</h3><p>Dal carrello premi "Invia ordine su WhatsApp": il messaggio con l'elenco è già pronto.</p></li>
-      <li><b>3</b><h3>Concordiamo</h3><p>Ti rispondo per confermare disponibilità, spedizione o ritiro e pagamento.</p></li>
+      <li><b>1</b><h3>Scegli</h3><p>Sfoglia il catalogo e apri la scheda del prodotto che ti piace.</p></li>
+      <li><b>2</b><h3>Scrivimi</h3><p>Premi "Chiedi su WhatsApp": il messaggio con il nome del prodotto è già pronto.</p></li>
+      <li><b>3</b><h3>Ne parliamo</h3><p>Ti rispondo con tutti i dettagli: disponibilità, colori, misure e personalizzazioni.</p></li>
     </ol>
-    <p class="nota-handmade">Ogni pezzo è realizzato a mano: colori e misure possono variare leggermente. Molti articoli si possono personalizzare — scrivilo nelle note!</p>
+    <p class="nota-handmade">Ogni pezzo è realizzato a mano: colori e misure possono variare leggermente. Molti articoli si possono personalizzare, chiedimelo pure!</p>
   </div>
 </section>
 
@@ -96,52 +99,29 @@
     <div class="scheda-info">
       <p class="scheda-cat" id="schedaCat"></p>
       <h2 id="schedaNome"></h2>
-      <p class="scheda-prezzo" id="schedaPrezzo"></p>
+      <p class="scheda-esaurito" id="schedaEsaurito" hidden>Al momento esaurito</p>
       <p class="scheda-misura" id="schedaMisura"></p>
       <p class="scheda-descr" id="schedaDescr"></p>
-      <div class="varianti" id="schedaVarianti"></div>
-      <div class="qta-riga">
-        <span>Quantità</span>
-        <div class="qta">
-          <button type="button" data-qta="-1" aria-label="Diminuisci">−</button>
-          <output id="schedaQta">1</output>
-          <button type="button" data-qta="1" aria-label="Aumenta">+</button>
-        </div>
+      <div class="modelli" id="schedaModelli" hidden>
+        <span class="modelli-et">Disponibile come</span>
+        <div class="varianti" id="schedaVarianti"></div>
       </div>
-      <button class="btn btn-primary btn-full" id="schedaAggiungi">Aggiungi al carrello</button>
+      <a class="btn btn-wa btn-full" id="schedaWa" target="_blank" rel="noopener">
+        <svg width="20" height="20" aria-hidden="true"><use href="#ico-wa"/></svg>
+        <span id="schedaWaTesto">Chiedi su WhatsApp</span>
+      </a>
       <p class="scheda-nota">Fatto a mano · personalizzabile su richiesta</p>
     </div>
   </div>
 </dialog>
 
-<!-- Carrello -->
-<div class="velo" id="velo" hidden></div>
-<aside class="carrello" id="carrello" aria-label="Carrello" aria-hidden="true">
-  <div class="carr-head">
-    <h2>Il tuo carrello</h2>
-    <button class="chiudi" id="chiudiCarrello" aria-label="Chiudi il carrello">×</button>
-  </div>
-  <div class="carr-body" id="carrBody"></div>
-  <div class="carr-foot" id="carrFoot">
-    <div class="totale"><span>Totale prodotti</span><b id="carrTotale">0 €</b></div>
-    <p class="carr-nota" id="carrNotaPrezzo" hidden>Alcuni articoli hanno il prezzo su richiesta: te lo confermo in chat.</p>
-    <p class="carr-nota" id="notaSpedizione"></p>
-    <label class="campo">Il tuo nome<input id="ordNome" autocomplete="name" placeholder="Nome e cognome"></label>
-    <label class="campo">Note (personalizzazioni, colori, città per la spedizione…)<textarea id="ordNote" rows="3"></textarea></label>
-    <button class="btn btn-wa btn-full" id="inviaWa">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-      Invia ordine su WhatsApp
-    </button>
-    <a class="link-email" id="inviaEmail" hidden>oppure invia l'ordine via email</a>
-    <p class="avviso" id="avvisoWa" hidden>⚠️ Numero WhatsApp non ancora impostato in <code>config.js</code>: per ora WhatsApp ti chiederà a chi inviare il messaggio.</p>
-  </div>
-</aside>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- Pulsante WhatsApp sempre visibile -->
+<a class="wa-flottante" data-wa-generico target="_blank" rel="noopener" aria-label="Scrivimi su WhatsApp">
+  <svg width="30" height="30" aria-hidden="true"><use href="#ico-wa"/></svg>
+</a>
 
 <script src="config.js"></script>
 <script src="prodotti.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="dadab7ea-83d5-492e-b9cc-1ee84e219513" data-app-host="app.netlify.com" data-account-tier="free"></script>

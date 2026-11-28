@@ -97,24 +97,10 @@
       </section>
 
       <section class="gruppo">
-        <h3>Prezzo</h3>
-        <div class="segmenti" role="radiogroup" aria-label="Tipo di prezzo">
-          <label><input type="radio" name="tipoPrezzo" value="fisso" checked><span>Prezzo</span></label>
-          <label><input type="radio" name="tipoPrezzo" value="varianti"><span>Più modelli</span></label>
-          <label><input type="radio" name="tipoPrezzo" value="richiesta"><span>Su richiesta</span></label>
-        </div>
-        <div data-tipo="fisso">
-          <label class="campo">Prezzo in euro<input id="edPrezzo" type="text" inputmode="decimal" placeholder="es. 25"></label>
-        </div>
-        <div data-tipo="varianti" hidden>
-          <p class="aiuto">Ogni modello ha il suo prezzo (es. Collana 22 €, Orecchini 15 €, oppure 68 cm / 80 cm).</p>
-          <div id="edVarianti"></div>
-          <button type="button" class="btn btn-chiaro btn-sm" id="addVariante">＋ Aggiungi modello</button>
-        </div>
-        <div data-tipo="richiesta" hidden>
-          <label class="campo">Testo da mostrare (facoltativo)<input id="edPrezzoTesto" placeholder="es. 12 – 15 €"></label>
-          <p class="aiuto">Se lo lasci vuoto il sito mostra "Prezzo su richiesta".</p>
-        </div>
+        <h3>Modelli disponibili (facoltativo)</h3>
+        <p class="aiuto">Se il prodotto esiste in più versioni (es. Collana / Orecchini, oppure 68 cm / 80 cm), scrivile qui: il cliente può indicare quale gli interessa nel messaggio WhatsApp. Sul sito non compaiono prezzi.</p>
+        <div id="edVarianti"></div>
+        <button type="button" class="btn btn-chiaro btn-sm" id="addVariante">＋ Aggiungi modello</button>
       </section>
 
       <section class="gruppo">
@@ -142,4 +128,3 @@
 <script src="admin.js"></script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="dadab7ea-83d5-492e-b9cc-1ee84e219513" data-app-host="app.netlify.com" data-account-tier="free"></script>

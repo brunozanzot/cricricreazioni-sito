@@ -4,14 +4,13 @@
 //    id        codice unico (non cambiarlo dopo che il sito è online)
 //    nome      nome mostrato
 //    cat       categoria (vedi elenco CATEGORIE)
-//    prezzo    numero in euro, oppure null = "prezzo su richiesta"
-//    prezzoTesto  (facoltativo) testo al posto del prezzo, es. "12 – 15 €"
-//    varianti  (facoltativo) elenco di scelte con prezzo proprio
+//    prezzo    (non più mostrato sul sito: resta solo come promemoria)
+//    varianti  (facoltativo) modelli disponibili, es. Collana / Orecchini
 //    misura    (facoltativo) es. "45 cm"
 //    descr     (facoltativo) breve descrizione
 //    foto      elenco di immagini nella cartella img/
 //    novita    true = mostra il bollino "Novità"
-//    esaurito  true = non si può aggiungere al carrello
+//    esaurito  true = mostra il bollino "Esaurito"
 // ============================================================
 
 window.CATEGORIE = [
@@ -39,7 +38,7 @@ window.PRODOTTI = [
     descr: "Alberello bianco con stelline dorate, disponibile anche con lucine.", foto: ["natale-4.jpg", "natale-5.jpg"] },
   { id: "alberello", nome: "Alberello", cat: "natale", prezzo: 20, misura: "15 cm", foto: ["crochet-18-0.jpg"] },
   { id: "palline-personalizzate", nome: "Palline personalizzate", cat: "natale", prezzo: 12,
-    descr: "Palline all'uncinetto con il nome che preferisci: indicalo nelle note dell'ordine.",
+    descr: "Palline all'uncinetto con il nome che preferisci, ricamato a mano: scrivimi il nome su WhatsApp.",
     foto: ["crochet-19-0.jpg", "crochet-19-1.jpg", "crochet-19-2.jpg"] },
 
   // ---------- CROCHET ----------
@@ -125,7 +124,7 @@ window.PRODOTTI = [
     varianti: [{ nome: "68 cm", prezzo: 15 }, { nome: "80 cm", prezzo: 18 }] },
   { id: "portachiavi-quadrifoglio", nome: "Portachiavi Quadrifoglio", cat: "accessori", prezzo: 15, foto: ["bijoux-25-0.jpg"] },
   { id: "charm-corno", nome: "Ciondolo o charm Corno", cat: "accessori", prezzo: null, prezzoTesto: "12 – 15 €",
-    descr: "Il prezzo varia in base al modello.", foto: ["bijoux-26-0.jpg"] },
+    descr: "Disponibile in più modelli: chiedimi su WhatsApp quelli disponibili.", foto: ["bijoux-26-0.jpg"] },
   { id: "ciondolo-fiocco-neve", nome: "Ciondolo Fiocco di neve", cat: "accessori", prezzo: null, foto: ["bijoux-23-0.jpg"] },
   { id: "ciondolo-croce", nome: "Ciondolo Croce", cat: "accessori", prezzo: null, foto: ["bijoux-31-0.jpg"] },
 ];

@@ -20,6 +20,7 @@ window.NEGOZIO = {
   supabaseUrl: "https://ivvfapjtsgkeqkefiirp.supabase.co",
   supabaseKey: "sb_publishable_evaBSZ-zemu4WwT9IYwqKQ_u-jop1mS",   // chiave "anon public" (o "publishable"): è pubblica, si può mettere qui
 
-  // Testo mostrato nel carrello sotto il totale
-  notaSpedizione: "Spedizione in tutta Italia o ritiro a mano: costi e modalità di pagamento (bonifico, PayPal, contanti al ritiro) si concordano in chat.",
+  // Messaggi WhatsApp già pronti ({prodotto} = nome del prodotto, {link} = link alla sua scheda)
+  messaggioProdotto: "Ciao {negozio}! Vorrei qualche informazione su: {prodotto}\n{link}",
+  messaggioGenerico: "Ciao {negozio}! Vorrei qualche informazione sulle tue creazioni.",
 };

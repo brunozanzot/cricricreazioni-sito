@@ -2,7 +2,6 @@
   const N = window.NEGOZIO || {};
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const euro = n => (Number.isInteger(+n) ? +n : (+n).toFixed(2).replace(".", ",")) + " €";
   const BUCKET = "foto";
   const FOTO_MAX = 1400;   // lato lungo in pixel delle foto caricate
 
@@ -20,7 +19,6 @@
   };
   const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "prodotto";
   const codice = () => Math.random().toString(36).slice(2, 7);
-  const leggiPrezzo = v => { const n = parseFloat(String(v).replace(",", ".").replace(/[^\d.]/g, "")); return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null; };
 
   const traduci = e => {
     const m = (e && (e.message || e.error_description || e.error)) || String(e);
@@ -97,11 +95,7 @@
   $("#cerca").addEventListener("input", disegnaLista);
   $("#filtroCat").addEventListener("change", disegnaLista);
 
-  const prezzoBreve = p => {
-    if (p.varianti && p.varianti.length) return p.varianti.map(v => `${v.nome} ${euro(v.prezzo)}`).join(" · ");
-    if (p.prezzo != null) return euro(p.prezzo);
-    return p.prezzo_testo || "Su richiesta";
-  };
+  const modelliBreve = p => p.varianti && p.varianti.length ? p.varianti.map(v => v.nome).join(" · ") : "";
   let visibili = [];
   function disegnaLista() {
     const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -113,7 +107,7 @@
         <img src="${esc(p.foto[0] ? fotoUrl(p.foto[0]) : "")}" alt="" loading="lazy" data-modifica="${esc(p.id)}">
         <div class="riga-testo" data-modifica="${esc(p.id)}">
           <div class="riga-nome">${esc(p.nome)}</div>
-          <div class="riga-info"><span>${esc(nomeCat(p.cat))}</span><span>·</span><span>${esc(prezzoBreve(p))}</span>
+          <div class="riga-info"><span>${esc(nomeCat(p.cat))}</span>${modelliBreve(p) ? `<span>·</span><span>${esc(modelliBreve(p))}</span>` : ""}
             ${p.novita ? `<span class="tag tag-novita">Novità</span>` : ""}${p.esaurito ? `<span class="tag tag-esaurito">Esaurito</span>` : ""}</div>
         </div>
         <div class="frecce">
@@ -159,13 +153,8 @@
     $("#edTitolo").textContent = corrente ? "Modifica prodotto" : "Nuovo prodotto";
     $("#edNome").value = p.nome || "";
     opzioniCategorie(p.cat);
-    const tipo = p.varianti && p.varianti.length ? "varianti" : (corrente && p.prezzo == null) ? "richiesta" : "fisso";
-    ed.querySelector(`input[name=tipoPrezzo][value=${tipo}]`).checked = true;
-    $("#edPrezzo").value = p.prezzo != null ? String(+p.prezzo).replace(".", ",") : "";
-    $("#edPrezzoTesto").value = p.prezzo_testo || "";
     $("#edVarianti").innerHTML = "";
-    (p.varianti && p.varianti.length ? p.varianti : [{ nome: "", prezzo: "" }, { nome: "", prezzo: "" }]).forEach(v => aggiungiVariante(v.nome, v.prezzo));
-    mostraTipo();
+    (p.varianti || []).forEach(v => aggiungiVariante(v.nome));
     $("#edMisura").value = p.misura || "";
     $("#edDescr").value = p.descr || "";
     $("#edNovita").checked = !!p.novita;
@@ -200,17 +189,11 @@
     opzioniCategorie(c ? c.id : null);
   });
 
-  // --- tipo di prezzo ---
-  function mostraTipo() {
-    const t = ed.querySelector("input[name=tipoPrezzo]:checked").value;
-    ed.querySelectorAll("[data-tipo]").forEach(d => d.hidden = d.dataset.tipo !== t);
-  }
-  ed.querySelectorAll("input[name=tipoPrezzo]").forEach(r => r.addEventListener("change", mostraTipo));
-  function aggiungiVariante(nome = "", prezzo = "") {
+  // --- modelli disponibili (solo nomi, nessun prezzo) ---
+  function aggiungiVariante(nome = "") {
     const d = document.createElement("div");
     d.className = "variante";
     d.innerHTML = `<input placeholder="Modello (es. Collana)" value="${esc(nome)}" aria-label="Nome modello">
-      <input placeholder="Prezzo €" inputmode="decimal" value="${prezzo === "" ? "" : esc(String(prezzo).replace(".", ","))}" aria-label="Prezzo modello">
       <button type="button" aria-label="Togli modello">✕</button>`;
     d.querySelector("button").addEventListener("click", () => { d.remove(); modificato = true; });
     $("#edVarianti").append(d);
@@ -275,24 +258,9 @@
     const cat = $("#edCat").value;
     if (!cat || cat === "__nuova") return fail("Scegli una categoria.");
 
-    const tipo = ed.querySelector("input[name=tipoPrezzo]:checked").value;
-    let prezzo = null, varianti = null, prezzo_testo = null;
-    if (tipo === "fisso") {
-      prezzo = leggiPrezzo($("#edPrezzo").value);
-      if (prezzo == null) return fail("Scrivi il prezzo (solo il numero, es. 25 oppure 12,50).");
-    } else if (tipo === "varianti") {
-      varianti = [];
-      for (const r of $("#edVarianti").children) {
-        const [n, p] = r.querySelectorAll("input");
-        if (!n.value.trim() && !p.value.trim()) continue;
-        const pr = leggiPrezzo(p.value);
-        if (!n.value.trim() || pr == null) return fail("Ogni modello deve avere un nome e un prezzo.");
-        varianti.push({ nome: n.value.trim(), prezzo: pr });
-      }
-      if (!varianti.length) return fail("Aggiungi almeno un modello con il suo prezzo.");
-    } else {
-      prezzo_testo = $("#edPrezzoTesto").value.trim() || null;
-    }
+    // modelli: solo i nomi, il sito non mostra prezzi
+    const nomiModelli = [...$("#edVarianti").querySelectorAll("input")].map(i => i.value.trim()).filter(Boolean);
+    const varianti = nomiModelli.length ? nomiModelli.map(nome => ({ nome })) : null;
 
     const id = corrente ? corrente.id : (nuovoId = nuovoId || `${slug(nome)}-${codice()}`);
     const btn = $("#salva"); btn.disabled = true;
@@ -316,7 +284,7 @@
       // 2. salva il prodotto
       attesa("Salvataggio…");
       const dati = {
-        nome, cat, prezzo, prezzo_testo, varianti, foto: urls,
+        nome, cat, varianti, foto: urls,
         misura: $("#edMisura").value.trim() || null,
         descr: $("#edDescr").value.trim() || null,
         novita: $("#edNovita").checked,

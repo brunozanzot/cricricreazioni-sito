@@ -113,7 +113,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--peach); bor
 .segmenti input:checked + span { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
 .segmenti input:focus-visible + span { outline: 2px solid var(--peach-dark); }
 
-.variante { display: grid; grid-template-columns: 1fr 110px 40px; gap: 8px; margin-bottom: 8px; }
+.variante { display: grid; grid-template-columns: 1fr 40px; gap: 8px; margin-bottom: 8px; }
 .variante input { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; }
 .variante button { border: 0; background: #fbe9e7; color: var(--red); border-radius: 10px; font-weight: 800; }
 

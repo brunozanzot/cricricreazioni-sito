@@ -32,11 +32,6 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .topnav { display: flex; gap: 22px; margin-left: auto; font-weight: 600; font-size: .95rem; }
 .topnav a { text-decoration: none; color: var(--muted); }
 .topnav a:hover { color: var(--ink); }
-.cart-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 9px 16px; border-radius: 999px; font-weight: 700; }
-.cart-btn:hover { border-color: var(--peach); }
-.cart-count { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--peach-dark); color: #fff; font-size: .75rem; display: grid; place-items: center; }
-.cart-count[hidden] { display: none; }
-.cart-count.pop { animation: pop .35s ease; }
 @keyframes pop { 50% { transform: scale(1.35); } }
 
 /* ---------- hero ---------- */
@@ -94,13 +89,9 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .card-nome:hover { text-decoration: underline; text-underline-offset: 3px; }
 .card-misura { color: var(--muted); font-size: .86rem; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
-.prezzo { font-weight: 800; font-size: 1.1rem; }
-.prezzo.richiesta { font-size: .9rem; color: var(--muted); font-weight: 700; }
-.add { border: 0; background: var(--rose); color: var(--ink); font-weight: 800; font-size: .88rem; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
-.add:hover { background: var(--peach); color: #fff; }
 .vuoto { grid-column: 1 / -1; text-align: center; padding: 48px 0; color: var(--muted); }
 
-/* ---------- come ordinare ---------- */
+/* ---------- come funziona ---------- */
 .come { padding: 56px 0; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .passi { list-style: none; padding: 0; margin: 26px 0 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .passi li { background: var(--bg); border-radius: var(--radius); padding: 22px; border: 1px solid var(--line); }
@@ -134,57 +125,22 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .scheda-info { padding: 34px 30px 28px; display: flex; flex-direction: column; gap: 10px; }
 .scheda-cat { margin: 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--peach-dark); font-weight: 800; }
 .scheda-info h2 { font-size: 1.8rem; font-weight: 800; }
-.scheda-prezzo { font-size: 1.5rem; font-weight: 800; margin: 0; }
 .scheda-misura, .scheda-descr { margin: 0; color: var(--muted); }
 .scheda-misura:empty, .scheda-descr:empty { display: none; }
 .varianti { display: flex; flex-wrap: wrap; gap: 8px; }
 .varianti:empty { display: none; }
 .varianti button { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 14px; font-weight: 700; }
 .varianti button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
-.qta-riga { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; font-weight: 700; }
-.qta { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; }
-.qta button { border: 0; background: none; width: 36px; height: 36px; font-size: 1.2rem; }
-.qta output { min-width: 26px; text-align: center; font-weight: 800; }
 .scheda-nota { color: var(--muted); font-size: .85rem; margin: 2px 0 0; text-align: center; }
 .chiudi { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); font-size: 1.6rem; line-height: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
 
-/* ---------- carrello ---------- */
-.velo { position: fixed; inset: 0; background: rgba(50, 30, 35, .45); z-index: 40; }
-.carrello { position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(420px, 100%); background: var(--surface); display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform .28s ease, visibility 0s .28s; }
-.carrello.aperto { transform: none; visibility: visible; transition: transform .28s ease; box-shadow: -20px 0 50px -20px rgba(60, 30, 40, .35); }
-.carr-head { position: relative; padding: 22px 22px 14px; border-bottom: 1px solid var(--line); }
-.carr-head h2 { font-size: 1.35rem; font-weight: 800; }
-.carr-head .chiudi { top: 14px; box-shadow: none; background: var(--bg); }
-.carrello { overflow-y: auto; overscroll-behavior: contain; }
-.carr-head { position: sticky; top: 0; background: var(--surface); z-index: 1; }
-.carr-body { flex: 1 0 auto; padding: 8px 22px; }
-.riga { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.riga img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; }
-.riga-nome { font-weight: 800; line-height: 1.25; }
-.riga-var { color: var(--muted); font-size: .85rem; }
-.riga-dx { display: flex; flex-direction: column; align-items: end; gap: 6px; }
-.riga .qta button { width: 28px; height: 28px; font-size: 1rem; }
-.riga-prezzo { font-weight: 800; font-size: .95rem; }
-.carr-vuoto { text-align: center; color: var(--muted); padding: 48px 10px; }
-.carr-foot { border-top: 1px solid var(--line); padding: 16px 22px 22px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
-.carr-foot[hidden] { display: none; }
-.totale { display: flex; justify-content: space-between; font-size: 1.1rem; }
-.carr-nota { margin: 0; font-size: .84rem; color: var(--muted); }
-.campo { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 700; }
-.campo input, .campo textarea { font: inherit; font-weight: 400; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; resize: vertical; }
-.campo input:focus, .campo textarea:focus { outline: 2px solid var(--peach); border-color: transparent; }
-.link-email { text-align: center; font-size: .9rem; color: var(--muted); cursor: pointer; }
-.avviso { margin: 0; font-size: .8rem; background: var(--butter); padding: 8px 10px; border-radius: 10px; }
-
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); opacity: 0; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; z-index: 60; transition: .25s; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 :focus-visible { outline: 2px solid var(--peach-dark); outline-offset: 2px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .topnav { display: none; }
-  .cart-btn { margin-left: auto; }
+  .wa-btn { margin-left: auto; }
   .hero-in { grid-template-columns: 1fr; padding: 40px 0 48px; gap: 28px; }
   .hero-photos { height: 300px; }
   .passi { grid-template-columns: 1fr; }
@@ -194,15 +150,34 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 }
 @media (max-width: 520px) {
   .logo { font-size: 1.7rem; }
-  .cart-btn span { display: none; }
-  .cart-btn { padding: 9px 12px; }
+  .wa-btn span { display: none; }
+  .wa-btn { padding: 9px 11px; }
   .griglia { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .card-body { padding: 10px 12px 12px; }
   .card-nome { font-size: .95rem; }
   .card-foot { flex-direction: column; align-items: stretch; gap: 8px; }
-  .add { text-align: center; }
+  .chiedi { justify-content: center; }
   .scheda { width: 100%; max-height: 100dvh; border-radius: 20px 20px 0 0; margin-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- WhatsApp ---------- */
+.wa-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--wa); color: #fff; padding: 9px 16px; border-radius: 999px; font-weight: 800; text-decoration: none; }
+.wa-btn:hover { background: #188547; }
+.chiedi { display: inline-flex; align-items: center; gap: 6px; background: #e7f6ed; color: #17703d; font-weight: 800; font-size: .88rem; padding: 8px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.chiedi:hover { background: var(--wa); color: #fff; }
+.wa-flottante { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--wa); color: #fff; box-shadow: 0 10px 24px -8px rgba(20, 90, 50, .55); transition: transform .15s; }
+.wa-flottante:hover { transform: scale(1.06); }
+.badge-esaurito { left: auto; right: 10px; background: #6f6466; }
+.scheda-esaurito { margin: 0; font-weight: 800; color: #6f6466; }
+.modelli { display: flex; flex-direction: column; gap: 8px; }
+.modelli-et { font-weight: 700; font-size: .9rem; }
+.vuoto a { color: var(--peach-dark); font-weight: 700; }
+
+/* gli elementi nascosti restano nascosti anche se hanno un display proprio */
+[hidden] { display: none !important; }
+
+/* spazio per il pulsante WhatsApp fisso */
+.footer { padding-bottom: 96px; }
