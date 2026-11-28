@@ -168,7 +168,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .wa-btn:hover { background: #188547; }
 .chiedi { display: inline-flex; align-items: center; gap: 6px; background: #e7f6ed; color: #17703d; font-weight: 800; font-size: .88rem; padding: 8px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
 .chiedi:hover { background: var(--wa); color: #fff; }
-.wa-flottante { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--wa); color: #fff; box-shadow: 0 10px 24px -8px rgba(20, 90, 50, .55); transition: transform .15s; }
+.wa-flottante { position: fixed; right: 20px; bottom: 84px; z-index: 30; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--wa); color: #fff; box-shadow: 0 10px 24px -8px rgba(20, 90, 50, .55); transition: transform .15s; }
 .wa-flottante:hover { transform: scale(1.06); }
 .badge-esaurito { left: auto; right: 10px; background: #6f6466; }
 .scheda-esaurito { margin: 0; font-weight: 800; color: #6f6466; }
@@ -179,5 +179,5 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 /* gli elementi nascosti restano nascosti anche se hanno un display proprio */
 [hidden] { display: none !important; }
 
-/* spazio per il pulsante WhatsApp fisso */
-.footer { padding-bottom: 96px; }
+/* spazio per il pulsante WhatsApp fisso e per l'etichetta di Netlify in basso */
+.footer { padding-bottom: 160px; }
