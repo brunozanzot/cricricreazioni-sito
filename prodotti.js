@@ -124,7 +124,7 @@ window.PRODOTTI = [
     varianti: [{ nome: "68 cm", prezzo: 15 }, { nome: "80 cm", prezzo: 18 }] },
   { id: "portachiavi-quadrifoglio", nome: "Portachiavi Quadrifoglio", cat: "accessori", prezzo: 15, foto: ["bijoux-25-0.jpg"] },
   { id: "charm-corno", nome: "Ciondolo o charm Corno", cat: "accessori", prezzo: null, prezzoTesto: "12 – 15 €",
-    descr: "Disponibile in più modelli: chiedimi su WhatsApp quelli disponibili.", foto: ["bijoux-26-0.jpg"] },
+    descr: "Disponibile in diversi modelli: chiedimi su WhatsApp quelli disponibili.", foto: ["bijoux-26-0.jpg"] },
   { id: "ciondolo-fiocco-neve", nome: "Ciondolo Fiocco di neve", cat: "accessori", prezzo: null, foto: ["bijoux-23-0.jpg"] },
   { id: "ciondolo-croce", nome: "Ciondolo Croce", cat: "accessori", prezzo: null, foto: ["bijoux-31-0.jpg"] },
 ];

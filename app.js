@@ -4,7 +4,7 @@
 
   // ---------- catalogo dal database (pannello /admin), se collegato ----------
   if (N.supabaseUrl && N.supabaseKey) {
-    document.getElementById("griglia").innerHTML = `<p class="vuoto">Caricamento del catalogo…</p>`;
+    document.getElementById("griglia").innerHTML = `<p class="vuoto">Caricamento delle creazioni…</p>`;
     try {
       const h = { apikey: N.supabaseKey, Authorization: "Bearer " + N.supabaseKey };
       const base = N.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/";
@@ -80,9 +80,9 @@
     const q = norm(testo);
     const lista = P.filter(p => (catAttiva === "tutti" || p.cat === catAttiva) &&
       (!q || norm(`${p.nome} ${nomeCat(p.cat)} ${p.descr || ""}`).includes(q)));
-    $("#risultati").textContent = lista.length === 1 ? "1 prodotto" : `${lista.length} prodotti`;
+    $("#risultati").textContent = lista.length === 1 ? "1 creazione" : `${lista.length} creazioni`;
     $("#griglia").innerHTML = lista.length ? lista.map(card).join("") :
-      `<p class="vuoto">Nessun prodotto trovato. Prova un'altra parola oppure <a href="${waGenerico}" target="_blank" rel="noopener">scrivimi</a>: realizzo anche su misura!</p>`;
+      `<p class="vuoto">Nessuna creazione trovata. Prova un'altra parola oppure <a href="${waGenerico}" target="_blank" rel="noopener">scrivimi</a>: realizzo anche su misura!</p>`;
   }
   function card(p) {
     return `<article class="card">
